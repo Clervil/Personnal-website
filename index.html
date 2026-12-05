@@ -1,20 +1,71 @@
 <!DOCTYPE html>
 <html lang="fr">
-	<head>
-		<meta charset="UTF-8">
-			<meta name="viewport" content="width=device-width, initial-scale=1.0">
-				<title>Mon Site</title>
-				<link rel="stylesheet" href="style.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joaquin | Mon site</title>
+  <link rel="stylesheet" href="Style.css">
 </head>
-	<body>
-		<div class="container">
-			<h1>Bienvenue sur mon site Perso</h1>
-			<p>Mon premier site hébergé sur GitHub Pages.</p>
-			<div class="badge">🚀 Fait avec Git & GitHub</div>
-			<br>
-				<button id="theme-toggle">☀️ Mode clair</button>
-			</div>
+<body>
+  <header class="navbar">
+    <a href="#accueil" class="logo">Joaquin</a>
+    <nav>
+      <a href="#apropos">À propos</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Changer de thème">☀️</button>
+    </nav>
+  </header>
 
-		<script src="script.js"></script>
-	</body>
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container reveal">
+        <h1>Salut, je suis <span class="accent">Joaquin</span></h1>
+        <p id="typed" class="subtitle"></p>
+        <a href="#projets" class="btn">Voir mes projets</a>
+      </div>
+    </section>
+
+    <section id="apropos" class="section">
+      <div class="container reveal">
+        <h2>À propos</h2>
+        <p>J'apprends le développement web et je découvre Git et GitHub.
+           Ce site est mon terrain d'entraînement.</p>
+      </div>
+    </section>
+
+    <section id="projets" class="section">
+      <div class="container">
+        <h2 class="reveal">Projets</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <h3>Mon site web</h3>
+            <p>Mon premier site, hébergé sur GitHub Pages.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Exercices Git</h3>
+            <p>Commits, branches, push : je pratique chaque jour.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Prochain projet</h3>
+            <p>Une idée en préparation...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container reveal">
+        <h2>Contact</h2>
+        <p>Écris-moi : <a href="mailto:joaquinclervil@gmail.com">joaquinclervil@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Joaquin. Fait avec Git & GitHub.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
