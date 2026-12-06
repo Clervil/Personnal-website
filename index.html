@@ -3,68 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joaquin | Mon site</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Portfolio de Joaquin, développeur web en apprentissage.">
+  <title>Joaquin | Développeur Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
 </head>
 <body>
-  <header class="navbar">
-    <a href="#accueil" class="logo">Joaquin</a>
-    <nav>
-      <a href="#apropos">À propos</a>
-      <a href="#projets">Projets</a>
-      <a href="#contact">Contact</a>
-      <button id="theme-toggle" aria-label="Changer de thème">☀️</button>
+  <!-- Écran de chargement -->
+  <div id="loader"><div class="loader-ring"></div><span>Joaquin</span></div>
+
+  <!-- Barre de progression + lueur du curseur -->
+  <div id="progress"></div>
+  <div id="cursor-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#accueil" class="logo">J<span>.</span></a>
+    <nav id="menu">
+      <a href="#accueil" class="nav-link">Accueil</a>
+      <a href="#apropos" class="nav-link">À propos</a>
+      <a href="#competences" class="nav-link">Compétences</a>
+      <a href="#projets" class="nav-link">Projets</a>
+      <a href="#parcours" class="nav-link">Parcours</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Changer de thème">🌙</button>
+      <button id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <main>
+    <!-- Accueil -->
     <section id="accueil" class="hero">
-      <div class="container reveal">
-        <h1>Salut, je suis <span class="accent">Joaquin</span></h1>
-        <p id="typed" class="subtitle"></p>
-        <a href="#projets" class="btn">Voir mes projets</a>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal">👋 Bienvenue sur mon portfolio</p>
+        <h1 class="reveal delay-1">Je suis <span class="gradient-text">Joaquin</span></h1>
+        <p class="subtitle reveal delay-2"><span id="typed"></span><span class="caret">|</span></p>
+        <p class="lead reveal delay-3">Je crée des sites web modernes, rapides et élégants, et je maîtrise Git et GitHub pour livrer un travail propre et professionnel.</p>
+        <div class="hero-buttons reveal delay-4">
+          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+        <div class="stats reveal delay-5">
+          <div class="stat"><strong data-count="12">0</strong><span>Commits publiés</span></div>
+          <div class="stat"><strong data-count="3">0</strong><span>Technologies</span></div>
+          <div class="stat"><strong data-count="100" data-suffix="%">0</strong><span>Motivation</span></div>
+        </div>
       </div>
+      <a href="#apropos" class="scroll-hint" aria-label="Défiler vers le bas"><span></span></a>
     </section>
 
+    <!-- À propos -->
     <section id="apropos" class="section">
-      <div class="container reveal">
-        <h2>À propos</h2>
-        <p>J'apprends le développement web et je découvre Git et GitHub.
-           Ce site est mon terrain d'entraînement.</p>
+      <div class="container about">
+        <div class="about-visual reveal">
+          <div class="avatar"><span>J</span></div>
+        </div>
+        <div class="about-text">
+          <p class="tag reveal">À propos</p>
+          <h2 class="reveal">Passionné par le web et l'apprentissage continu</h2>
+          <p class="reveal">Je suis un développeur web en formation. Je construis mes compétences projet après projet, en utilisant les mêmes outils que les professionnels : Git pour le suivi des versions, GitHub pour la collaboration et GitHub Pages pour la publication.</p>
+          <p class="reveal">Mon objectif : concevoir des interfaces claires, animées avec soin et accessibles sur tous les écrans.</p>
+        </div>
       </div>
     </section>
 
+    <!-- Compétences -->
+    <section id="competences" class="section alt">
+      <div class="container">
+        <p class="tag center reveal">Compétences</p>
+        <h2 class="center reveal">Ma boîte à outils</h2>
+        <div class="skills">
+          <div class="skill reveal"><div class="skill-head"><span>HTML5</span><span>85%</span></div><div class="bar"><i data-level="85"></i></div></div>
+          <div class="skill reveal"><div class="skill-head"><span>CSS3 &amp; animations</span><span>80%</span></div><div class="bar"><i data-level="80"></i></div></div>
+          <div class="skill reveal"><div class="skill-head"><span>JavaScript</span><span>65%</span></div><div class="bar"><i data-level="65"></i></div></div>
+          <div class="skill reveal"><div class="skill-head"><span>Git &amp; GitHub</span><span>75%</span></div><div class="bar"><i data-level="75"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets -->
     <section id="projets" class="section">
       <div class="container">
-        <h2 class="reveal">Projets</h2>
+        <p class="tag center reveal">Projets</p>
+        <h2 class="center reveal">Ce que j'ai réalisé</h2>
         <div class="cards">
-          <article class="card reveal">
-            <h3>Mon site web</h3>
-            <p>Mon premier site, hébergé sur GitHub Pages.</p>
+          <article class="card tilt reveal">
+            <div class="card-icon">🌐</div>
+            <h3>Portfolio personnel</h3>
+            <p>Ce site, conçu en HTML, CSS et JavaScript, publié avec GitHub Pages.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span></div>
           </article>
-          <article class="card reveal">
-            <h3>Exercices Git</h3>
-            <p>Commits, branches, push : je pratique chaque jour.</p>
+          <article class="card tilt reveal delay-1">
+            <div class="card-icon">🔀</div>
+            <h3>Workflow Git</h3>
+            <p>Commits, branches et push : un historique propre et maîtrisé.</p>
+            <div class="chips"><span>Git</span><span>GitHub</span></div>
           </article>
-          <article class="card reveal">
+          <article class="card tilt reveal delay-2">
+            <div class="card-icon">🚀</div>
             <h3>Prochain projet</h3>
-            <p>Une idée en préparation...</p>
+            <p>Une application web interactive, en cours de préparation.</p>
+            <div class="chips"><span>Bientôt</span></div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Parcours -->
+    <section id="parcours" class="section alt">
+      <div class="container narrow">
+        <p class="tag center reveal">Parcours</p>
+        <h2 class="center reveal">Mon évolution</h2>
+        <div class="timeline">
+          <div class="step reveal"><span class="dot"></span><h3>Découverte de Git</h3><p>Installation, configuration et premiers commits.</p></div>
+          <div class="step reveal"><span class="dot"></span><h3>Premier site en ligne</h3><p>Clonage du dépôt, modifications et publication sur GitHub.</p></div>
+          <div class="step reveal"><span class="dot"></span><h3>Design et animations</h3><p>CSS moderne, JavaScript et interactions.</p></div>
+          <div class="step reveal"><span class="dot"></span><h3>Et la suite…</h3><p>Branches, collaboration et projets plus ambitieux.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact" class="section">
-      <div class="container reveal">
-        <h2>Contact</h2>
-        <p>Écris-moi : <a href="mailto:joaquinclervil@gmail.com">joaquinclervil@gmail.com</a></p>
+      <div class="container narrow">
+        <p class="tag center reveal">Contact</p>
+        <h2 class="center reveal">Travaillons ensemble</h2>
+        <form id="contact-form" class="form reveal">
+          <div class="field"><input type="text" id="name" placeholder=" " required><label for="name">Votre nom</label></div>
+          <div class="field"><input type="email" id="email" placeholder=" " required><label for="email">Votre email</label></div>
+          <div class="field"><textarea id="message" rows="5" placeholder=" " required></textarea><label for="message">Votre message</label></div>
+          <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          <p id="form-note" class="form-note"></p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Joaquin. Fait avec Git & GitHub.</p>
+    <p>© <span id="year"></span> Joaquin · Fait avec Git &amp; GitHub</p>
   </footer>
+
+  <button id="to-top" aria-label="Retour en haut">↑</button>
 
   <script src="script.js"></script>
 </body>
